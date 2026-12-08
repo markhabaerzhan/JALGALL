@@ -36,6 +36,9 @@
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         <li class="nav-item"><a class="nav-link active" href="task4.html">New Task</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
+        <li class="nav-item"><a class="nav-link" href="posts.html">Posts</a></li>
       </ul>
 
       <span class="navbar-text me-3 d-none d-xl-inline">
@@ -201,10 +204,10 @@
                 </label>
                 <input
                         type="text"
-                       inputmode="decimal"
-                       id="overtimeHours"
-                       class="form-control"
-                       placeholder="0">
+                        inputmode="decimal"
+                        id="overtimeHours"
+                        class="form-control"
+                        placeholder="0">
               </div>
               <div class="col-md-6">
                 <label
@@ -213,10 +216,10 @@
                 </label>
                 <input
                         type="text"
-                       inputmode="decimal"
-                       id="overtimeRate"
-                       class="form-control"
-                       placeholder="0">
+                        inputmode="decimal"
+                        id="overtimeRate"
+                        class="form-control"
+                        placeholder="0">
               </div>
             </div>
             <button
@@ -386,6 +389,9 @@ Who is already sick and pale with grief</textarea>
           <li><a class="link-secondary text-decoration-none" href="apartments-rent.html">Listings</a></li>
           <li><a class="link-secondary text-decoration-none" href="about.html">About</a></li>
           <li><a class="link-secondary text-decoration-none" href="contact.html">Contact</a></li>
+          <li><a class="link-secondary text-decoration-none" href="register.html">Register</a></li>
+          <li><a class="link-secondary text-decoration-none" href="users.html">Users</a></li>
+          <li><a class="link-secondary text-decoration-none" href="posts.html">Posts</a></li>
           <li><a class="link-secondary text-decoration-none" href="task4.html">New Task</a></li>
         </ul>
       </div>
@@ -411,181 +417,181 @@ Who is already sick and pale with grief</textarea>
 
 <script>
 
-// JavaScript
+  // JavaScript
 
-  function readNumber(id) {
-    let text = document.getElementById(id).value.trim().replace(",", ".");
-    if (text === "") return NaN;
-    return Number(text);
-  }
-
-  function showResult(id, message, isError) {
-    let box = document.getElementById(id);
-    box.textContent = message;
-    box.className = "alert mt-3 mb-0 fw-semibold " +
-                    (isError ? "alert-danger" : "alert-success");
-  }
-
-  function withComma(number) {
-    return number.toFixed(2).replace(".", ",");
-  }
-
-
-//Task 1
-  function showUsername() {
-    let username = document.getElementById("username").value.trim();
-    if (username === "") {
-      showResult("usernameResult", "Please enter your username.", true);
-    } else {
-      showResult("usernameResult", "Username: " + username);
-    }
-  }
-
-
-//Task 2
-  function calculateWages() {
-    let hours = readNumber("workHours");
-    let rate = readNumber("hourlyRate");
-
-    if (!Number.isFinite(hours) || !Number.isFinite(rate) || hours < 0 || rate < 0) {
-      showResult("wagesResult", "Please enter valid positive numbers.", true);
-      return;
+    function readNumber(id) {
+      let text = document.getElementById(id).value.trim().replace(",", ".");
+      if (text === "") return NaN;
+      return Number(text);
     }
 
-    showResult("wagesResult", "Payment: " + withComma(hours * rate));
-  }
-
-
-//Task 3
-  function convertTemperature() {
-    let celsius = readNumber("celsius");
-
-    if (!Number.isFinite(celsius)) {
-      showResult("temperatureResult", "Please enter a valid temperature.", true);
-      return;
+    function showResult(id, message, isError) {
+      let box = document.getElementById(id);
+      box.textContent = message;
+      box.className = "alert mt-3 mb-0 fw-semibold " +
+                      (isError ? "alert-danger" : "alert-success");
     }
 
-    let fahrenheit = celsius * 9 / 5 + 32;
-    showResult("temperatureResult",
-      celsius + " °C = " + fahrenheit.toFixed(1) + " °F");
-  }
-
-//Task 4:
-  function calculateOvertime() {
-    let hours = readNumber("overtimeHours");
-    let rate = readNumber("overtimeRate");
-
-    if (!Number.isFinite(hours) || !Number.isFinite(rate) || hours < 0 || rate < 0) {
-      showResult("overtimeResult", "Please enter valid positive numbers.", true);
-      return;
+    function withComma(number) {
+      return number.toFixed(2).replace(".", ",");
     }
-    let payment;
-
-    if (hours <= 40) {
-      payment = hours * rate;
-    } else if (hours <= 60) {
-      payment = 40 * rate + (hours - 40) * rate * 1.5;
-    } else {
-      payment = 40 * rate + 20 * rate * 1.5 + (hours - 60) * rate * 2;
-    }
-    showResult("overtimeResult", "Pay: " + payment.toFixed(1));
-  }
 
 
-//Task 5
-  function calculateOddSum() {
-    let number = 1;
-    let sum = 0;
-    while (number <= 100) {
-      sum = sum + number;
-      number = number + 2;
-    }
-    showResult("oddResult", "Sum of odd numbers from 1 to 100: " + sum);
-  }
-
-
-//Task 6
-  function calculateEvenSum() {
-    let sum = 0;
-    for (let number = 2; number <= 100; number += 2) {
-      sum = sum + number;
-    }
-    showResult("evenResult", "Sum of even numbers from 1 to 100: " + sum);
-  }
-
-
-//Task 7
-  function showPriceStatistics() {
-    let prices = document.getElementById("prices").value
-      .split(/[\s,;]+/)
-      .filter(function (item) { return item !== ""; })
-      .map(Number);
-    if (prices.length === 0 || prices.some(function (p) { return !Number.isFinite(p); })) {
-      showResult("statisticsResult", "Please enter valid numbers.", true);
-      return;
-    }
-    let maximum = prices[0];
-    let minimum = prices[0];
-    let total = 0;
-
-    for (let i = 0; i < prices.length; i++) {
-      if (prices[i] > maximum) maximum = prices[i];
-      if (prices[i] < minimum) minimum = prices[i];
-      total = total + prices[i];
-    }
-    let average = total / prices.length;
-    alert(
-      "Maximum price: " + maximum + " KZT\n" +
-      "Minimum price: " + minimum + " KZT\n" +
-      "Average price: " + average.toFixed(2) + " KZT"
-    );
-    showResult("statisticsResult",
-      "Max: " + maximum + " KZT  |  Min: " + minimum +
-      " KZT  |  Average: " + average.toFixed(2) + " KZT");
-  }
-
-
-//Task 8
-function findUniqueWords() {
-    const text = document.getElementById("shakespeareText").value;
-    const lines = text.toLowerCase().split("\n");
-    const uniqueWords = [];
-    for (let i = 0; i < lines.length; i++) {
-        const words = lines[i].split(/[\s.,!?;:]+/);
-        for (let j = 0; j < words.length; j++) {
-            if (words[j] !== "" && !uniqueWords.includes(words[j])) {
-                uniqueWords.push(words[j]);
-            }
-        }
-    }
-    uniqueWords.sort();
-    document.getElementById("wordsResult").textContent =
-        "[" + uniqueWords.map(word => "'" + word + "'").join(", ") + "]";
-}
-
-
-function count() {
-    let text = document.getElementById("shakespeareText").value.trim();
-    if (text === "") {
-        document.getElementById("wordsResult").textContent = "Enter text.";
-        return;
-    }
-    let words = text.split(/[\s.,!?;:]+/).filter(word => word !== "");
-       document.getElementById("wordsResult").textContent = "Total words: " + words.length;
-}
-
-
-
-
-  document.querySelectorAll("main input").forEach(function (input) {
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        input.closest(".card-body")
-        .querySelector("button")
-        .click();
+  //Task 1
+    function showUsername() {
+      let username = document.getElementById("username").value.trim();
+      if (username === "") {
+        showResult("usernameResult", "Please enter your username.", true);
+      } else {
+        showResult("usernameResult", "Username: " + username);
       }
+    }
+
+
+  //Task 2
+    function calculateWages() {
+      let hours = readNumber("workHours");
+      let rate = readNumber("hourlyRate");
+
+      if (!Number.isFinite(hours) || !Number.isFinite(rate) || hours < 0 || rate < 0) {
+        showResult("wagesResult", "Please enter valid positive numbers.", true);
+        return;
+      }
+
+      showResult("wagesResult", "Payment: " + withComma(hours * rate));
+    }
+
+
+  //Task 3
+    function convertTemperature() {
+      let celsius = readNumber("celsius");
+
+      if (!Number.isFinite(celsius)) {
+        showResult("temperatureResult", "Please enter a valid temperature.", true);
+        return;
+      }
+
+      let fahrenheit = celsius * 9 / 5 + 32;
+      showResult("temperatureResult",
+        celsius + " °C = " + fahrenheit.toFixed(1) + " °F");
+    }
+
+  //Task 4:
+    function calculateOvertime() {
+      let hours = readNumber("overtimeHours");
+      let rate = readNumber("overtimeRate");
+
+      if (!Number.isFinite(hours) || !Number.isFinite(rate) || hours < 0 || rate < 0) {
+        showResult("overtimeResult", "Please enter valid positive numbers.", true);
+        return;
+      }
+      let payment;
+
+      if (hours <= 40) {
+        payment = hours * rate;
+      } else if (hours <= 60) {
+        payment = 40 * rate + (hours - 40) * rate * 1.5;
+      } else {
+        payment = 40 * rate + 20 * rate * 1.5 + (hours - 60) * rate * 2;
+      }
+      showResult("overtimeResult", "Pay: " + payment.toFixed(1));
+    }
+
+
+  //Task 5
+    function calculateOddSum() {
+      let number = 1;
+      let sum = 0;
+      while (number <= 100) {
+        sum = sum + number;
+        number = number + 2;
+      }
+      showResult("oddResult", "Sum of odd numbers from 1 to 100: " + sum);
+    }
+
+
+  //Task 6
+    function calculateEvenSum() {
+      let sum = 0;
+      for (let number = 2; number <= 100; number += 2) {
+        sum = sum + number;
+      }
+      showResult("evenResult", "Sum of even numbers from 1 to 100: " + sum);
+    }
+
+
+  //Task 7
+    function showPriceStatistics() {
+      let prices = document.getElementById("prices").value
+        .split(/[\s,;]+/)
+        .filter(function (item) { return item !== ""; })
+        .map(Number);
+      if (prices.length === 0 || prices.some(function (p) { return !Number.isFinite(p); })) {
+        showResult("statisticsResult", "Please enter valid numbers.", true);
+        return;
+      }
+      let maximum = prices[0];
+      let minimum = prices[0];
+      let total = 0;
+
+      for (let i = 0; i < prices.length; i++) {
+        if (prices[i] > maximum) maximum = prices[i];
+        if (prices[i] < minimum) minimum = prices[i];
+        total = total + prices[i];
+      }
+      let average = total / prices.length;
+      alert(
+        "Maximum price: " + maximum + " KZT\n" +
+        "Minimum price: " + minimum + " KZT\n" +
+        "Average price: " + average.toFixed(2) + " KZT"
+      );
+      showResult("statisticsResult",
+        "Max: " + maximum + " KZT  |  Min: " + minimum +
+        " KZT  |  Average: " + average.toFixed(2) + " KZT");
+    }
+
+
+  //Task 8
+  function findUniqueWords() {
+      const text = document.getElementById("shakespeareText").value;
+      const lines = text.toLowerCase().split("\n");
+      const uniqueWords = [];
+      for (let i = 0; i < lines.length; i++) {
+          const words = lines[i].split(/[\s.,!?;:]+/);
+          for (let j = 0; j < words.length; j++) {
+              if (words[j] !== "" && !uniqueWords.includes(words[j])) {
+                  uniqueWords.push(words[j]);
+              }
+          }
+      }
+      uniqueWords.sort();
+      document.getElementById("wordsResult").textContent =
+          "[" + uniqueWords.map(word => "'" + word + "'").join(", ") + "]";
+  }
+
+
+  function count() {
+      let text = document.getElementById("shakespeareText").value.trim();
+      if (text === "") {
+          document.getElementById("wordsResult").textContent = "Enter text.";
+          return;
+      }
+      let words = text.split(/[\s.,!?;:]+/).filter(word => word !== "");
+         document.getElementById("wordsResult").textContent = "Total words: " + words.length;
+  }
+
+
+
+
+    document.querySelectorAll("main input").forEach(function (input) {
+      input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          input.closest(".card-body")
+          .querySelector("button")
+          .click();
+        }
+      });
     });
-  });
 
 </script>
 
