@@ -18,16 +18,19 @@
     </button>
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="apartments-rent.html">Listings</a></li>
-          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="apartments-rent.html">Listings</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         <li class="nav-item">
           <a class="nav-link" href="task4.html">New Task</a>
         </li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
+        <li class="nav-item"><a class="nav-link" href="posts.html">Posts</a></li>
       </ul>
       <span class="navbar-text me-3 d-none d-xl-inline"><i class="bi bi-telephone"></i> +7 (727) 355-18-90</span>
-      <a class="btn" href="contact.html" style="background-color: #D8C6A5; color: #293747; border: 1px solid #D8C6A5;">Enquire</a>Whitfield
+      <a class="btn" href="contact.html" style="background-color: #D8C6A5; color: #293747; border: 1px solid #D8C6A5;">Enquire</a>
     </div>
   </div>
 </nav>
@@ -36,11 +39,21 @@
   <header class="bg-white border-bottom py-4">
     <div class="container">
       <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
-  <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-  <li class="breadcrumb-item active" aria-current="page">About</li>
-</ol></nav>
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">About</li>
+      </ol></nav>
       <h1 class="mt-2">About JALGALL</h1>
       <p class="lead text-muted mb-0">A small team that inspects, lists and leases apartments directly.</p>
+
+      <!-- TASK 4: buttons that change fonts, colors and images with JavaScript -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+        <span class="fw-semibold me-1"><i class="bi bi-palette text-warning"></i> Page style:</span>
+        <button type="button" class="btn btn-sm btn-outline-dark" onclick="changeFont()"><i class="bi bi-fonts"></i> Change font</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" onclick="changeColors()"><i class="bi bi-droplet-half"></i> Change colors</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" onclick="changeImage()"><i class="bi bi-image"></i> Change image</button>
+        <button type="button" class="btn btn-sm" onclick="resetStyles()" style="background-color: #D8C6A5; color: #293747; border: 1px solid #D8C6A5;"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+        <small class="text-muted ms-1" id="styleStatus"></small>
+      </div>
     </div>
   </header>
 
@@ -53,7 +66,7 @@
       </div>
       <div class="col-lg-6">
         <div class="ratio ratio-4x3">
-          <img src="img/about-team.jpg" class="img-fluid rounded shadow-sm object-fit-cover" alt="JALGALL team">
+          <img src="img/about-team.jpg" id="aboutImage" class="img-fluid rounded shadow-sm object-fit-cover" alt="JALGALL team">
         </div>
       </div>
     </div>
@@ -97,42 +110,42 @@
   <section class="container py-5">
     <h2 class="text-center mb-4">Meet the team</h2>
     <div class="row row-cols-2 row-cols-lg-4 g-4">
-        <div class="col">
-          <div class="card text-center">
-            <div class="card-body">
-              <div class="rounded-circle">AM</div>
-              <h5>Aruzhan Mukhanova</h5>
-              <p>Property Manager</p>
-            </div>
+      <div class="col">
+        <div class="card text-center">
+          <div class="card-body">
+            <div class="rounded-circle">AM</div>
+            <h5>Aruzhan Mukhanova</h5>
+            <p>Property Manager</p>
           </div>
         </div>
-        <div class="col">
-          <div class="card text-center h-100">
-            <div class="card-body">
-              <div class="rounded-circle">AS</div>
-              <h5>Alikhan Sadykov</h5>
-              <p>Rental Consultant</p>
-            </div>
+      </div>
+      <div class="col">
+        <div class="card text-center h-100">
+          <div class="card-body">
+            <div class="rounded-circle">AS</div>
+            <h5>Alikhan Sadykov</h5>
+            <p>Rental Consultant</p>
           </div>
         </div>
-        <div class="col">
-          <div class="card text-center h-100">
-            <div class="card-body">
-              <div class="rounded-circle">DK</div>
-              <h5>Dana Kassenova</h5>
-              <p>Customer Support</p>
-            </div>
+      </div>
+      <div class="col">
+        <div class="card text-center h-100">
+          <div class="card-body">
+            <div class="rounded-circle">DK</div>
+            <h5>Dana Kassenova</h5>
+            <p>Customer Support</p>
           </div>
         </div>
-        <div class="col">
-          <div class="card text-center h-100">
-            <div class="card-body">
-              <div class="rounded-circle">NT</div>
-              <h5>Nursultan Tulegenov</h5>
-              <p>Leasing Specialist</p>
-            </div>
+      </div>
+      <div class="col">
+        <div class="card text-center h-100">
+          <div class="card-body">
+            <div class="rounded-circle">NT</div>
+            <h5>Nursultan Tulegenov</h5>
+            <p>Leasing Specialist</p>
           </div>
         </div>
+      </div>
     </div>
   </section>
 
@@ -141,30 +154,30 @@
     <div class="row justify-content-center">
       <div class="col-lg-8">
         <div class="accordion" id="faq">
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">How fast can I move in?</button>
-          </h2>
-          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
-            <div class="accordion-body">Most tenants sign within a week of their first viewing and move in within two weeks of signing.</div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">How fast can I move in?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+              <div class="accordion-body">Most tenants sign within a week of their first viewing and move in within two weeks of signing.</div>
+            </div>
           </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Is there an application fee?</button>
-          </h2>
-          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
-            <div class="accordion-body">Yes, a one-time 15 000 &#8376; screening fee, shown on every listing page.</div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Is there an application fee?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Yes, a one-time 15 000 &#8376; screening fee, shown on every listing page.</div>
+            </div>
           </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Can I bring a pet?</button>
-          </h2>
-          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
-            <div class="accordion-body">Many of our units are pet friendly. Each listing page states the pet policy.</div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Can I bring a pet?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Many of our units are pet friendly. Each listing page states the pet policy.</div>
+            </div>
           </div>
-        </div>
         </div>
       </div>
     </div>
@@ -185,6 +198,9 @@
           <li><a class="link-secondary text-decoration-none" href="apartments-rent.html">Listings</a></li>
           <li><a class="link-secondary text-decoration-none" href="about.html">About</a></li>
           <li><a class="link-secondary text-decoration-none" href="contact.html">Contact</a></li>
+          <li><a class="link-secondary text-decoration-none" href="register.html">Register</a></li>
+          <li><a class="link-secondary text-decoration-none" href="users.html">Users</a></li>
+          <li><a class="link-secondary text-decoration-none" href="posts.html">Posts</a></li>
         </ul>
       </div>
       <div class="col-6 col-md-4">
@@ -202,5 +218,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/about-styles.js"></script>
 </body>
 </html>
