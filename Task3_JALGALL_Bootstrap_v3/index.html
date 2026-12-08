@@ -18,13 +18,16 @@
     </button>
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="apartments-rent.html">Listings</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="apartments-rent.html">Listings</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         <li class="nav-item">
           <a class="nav-link" href="task4.html">New Task</a>
         </li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
+        <li class="nav-item"><a class="nav-link" href="posts.html">Posts</a></li>
       </ul>
       <span class="navbar-text me-3 d-none d-xl-inline"><i class="bi bi-telephone"></i> +7 (727) 355-18-90</span>
       <a class="btn" href="contact.html" style="background-color: #D8C6A5; color: #293747; border: 1px solid #D8C6A5;">Enquire</a>
@@ -32,7 +35,7 @@
   </div>
 </nav>
 
-<main>
+<main id="homeContent">
   <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-indicators">
       <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -59,6 +62,7 @@
           <p>Verified rental apartments, ready to view this week.</p>
           <a href="apartments-rent.html" class="btn btn-warning">Browse listings</a>
         </div>
+      </div>
       <div class="carousel-item">
         <div class="ratio ratio-21x9">
           <img src="img/listing-2.jpg" class="object-fit-cover" alt="Studio apartment">
@@ -107,6 +111,19 @@
     </form>
   </section>
 
+  <!-- TASK 3: the button calls updatePage() in its onclick event -->
+  <section class="container mt-4">
+    <div class="card card-body shadow-sm flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h5 class="mb-1"><i class="bi bi-stars text-warning"></i> Special offers this week</h5>
+        <p class="text-muted mb-0">Click the button to update this page with this week's discounted apartments.</p>
+      </div>
+      <button type="button" class="btn btn-dark text-nowrap" onclick="updatePage()">
+        <i class="bi bi-arrow-repeat"></i> Show special offers
+      </button>
+    </div>
+  </section>
+
 
   <section class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -118,12 +135,12 @@
         <div class="card h-100 shadow-sm">
           <div class="position-relative">
             <div class="ratio ratio-4x3">
-              <img src="img/listing-1.jpg" class="card-img-top object-fit-cover" alt="The Harrow Loft">
+              <img src="img/listing-1.jpg" class="card-img-top object-fit-cover" alt="Alatau Loft">
             </div>
             <span class="badge bg-success position-absolute top-0 start-0 m-2">Available now</span>
           </div>
           <div class="card-body">
-            <h5 class="card-title mb-1">The Harrow Loft</h5>
+            <h5 class="card-title mb-1">Alatau Loft</h5>
             <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Samal</p>
             <p class="card-text small mb-0">
               <i class="bi bi-door-open"></i> 2 bed &nbsp;
@@ -141,12 +158,12 @@
         <div class="card h-100 shadow-sm">
           <div class="position-relative">
             <div class="ratio ratio-4x3">
-              <img src="img/listing-2.jpg" class="card-img-top object-fit-cover" alt="Birchwood Studio">
+              <img src="img/listing-2.jpg" class="card-img-top object-fit-cover" alt="Koktem Studio">
             </div>
             <span class="badge bg-secondary position-absolute top-0 start-0 m-2">Studio</span>
           </div>
           <div class="card-body">
-            <h5 class="card-title mb-1">Birchwood Studio</h5>
+            <h5 class="card-title mb-1">Koktem Studio</h5>
             <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Koktem</p>
             <p class="card-text small mb-0">
               <i class="bi bi-door-open"></i> Studio &nbsp;
@@ -164,12 +181,12 @@
         <div class="card h-100 shadow-sm">
           <div class="position-relative">
             <div class="ratio ratio-4x3">
-              <img src="img/listing-3.jpg" class="card-img-top object-fit-cover" alt="Prescott Tower 12B">
+              <img src="img/listing-3.jpg" class="card-img-top object-fit-cover" alt="Dostyk Tower 12B">
             </div>
             <span class="badge bg-success position-absolute top-0 start-0 m-2">Available now</span>
           </div>
           <div class="card-body">
-            <h5 class="card-title mb-1">Prescott Tower 12B</h5>
+            <h5 class="card-title mb-1">Dostyk Tower 12B</h5>
             <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Dostyk</p>
             <p class="card-text small mb-0">
               <i class="bi bi-door-open"></i> 3 bed &nbsp;
@@ -216,7 +233,6 @@
       <a href="contact.html" class="btn btn-warning btn-lg">Submit a lease inquiry</a>
     </div>
   </section>
-  </div>
 </main>
 
 <footer class="bg-dark text-light mt-5 pt-5 pb-3">
@@ -233,6 +249,9 @@
           <li><a class="link-secondary text-decoration-none" href="apartments-rent.html">Listings</a></li>
           <li><a class="link-secondary text-decoration-none" href="about.html">About</a></li>
           <li><a class="link-secondary text-decoration-none" href="contact.html">Contact</a></li>
+          <li><a class="link-secondary text-decoration-none" href="register.html">Register</a></li>
+          <li><a class="link-secondary text-decoration-none" href="users.html">Users</a></li>
+          <li><a class="link-secondary text-decoration-none" href="posts.html">Posts</a></li>
         </ul>
       </div>
       <div class="col-6 col-md-4">
@@ -250,5 +269,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/home-update.js"></script>
 </body>
 </html>
