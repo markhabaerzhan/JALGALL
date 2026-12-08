@@ -1,120 +1,116 @@
-// ===== Registration validation + localStorage =====
+const POSTS_URL = "https://jsonplaceholder.typicode.com/posts/";
+const SAVED_POST_KEY = "jalgallSavedPost";
 
-const form = document.getElementById("regForm");
+let postForm = document.getElementById("postForm");
+let postIdInput = document.getElementById("postId");
+let postMessage = document.getElementById("postMessage");
+let postCard = document.getElementById("postCard");
+let savePostBtn = document.getElementById("savePostBtn");
 
-function setError(id, message) {
-  document.getElementById(id + "Error").textContent = message;
+let currentPost = null;   // пост, который сейчас показан
+
+function showPostMessage(text, type) {
+  postMessage.textContent = text;
+  postMessage.className = "alert alert-" + type + " mt-3 mb-0";
 }
 
-function validateForm() {
-  let valid = true;
-
-  const username = document.getElementById("username").value.trim();
-  const pass1 = document.getElementById("password1").value;
-  const pass2 = document.getElementById("password2").value;
-  const birthYear = Number(document.getElementById("birthYear").value);
-  const photo = document.getElementById("photo").files;
-  const about = document.getElementById("about").value.trim();
-
-  // 1. username >= 2 characters
-  if (username.length < 2) {
-    setError("username", "Username must be at least 2 characters.");
-    valid = false;
-  } else setError("username", "");
-
-  // 2. password + confirmation must match
-  if (pass1.length === 0) {
-    setError("password1", "Please enter a password.");
-    valid = false;
-  } else setError("password1", "");
-
-  if (pass2.length === 0) {
-    setError("password2", "Please confirm the password.");
-    valid = false;
-  } else if (pass1 !== pass2) {
-    setError("password2", "Passwords do not match.");
-    valid = false;
-  } else setError("password2", "");
-
-  // 3. age must be over 18
-  const currentYear = new Date().getFullYear();
-  if (!Number.isInteger(birthYear) || birthYear < 1900 || birthYear > currentYear){
-    setError("birthYear", "Enter a valid year of birth.");
-    valid = false;
-  } else if (currentYear - birthYear <= 18) {
-    setError("birthYear", "You must be over 18 years old.");
-    valid = false;
-  } else setError("birthYear", "");
-
-  // 4. photo must be uploaded
-  if (photo.length === 0) {
-    setError("photo", "Please upload a photo.");
-    valid = false;
-  } else if (!photo[0].type.startsWith("image/")) {
-    setError("photo", "The file must be an image.");
-    valid = false;
-  } else setError("photo", "");
-
-  // 5. about >= 30 words
-  const words = about.split(/\s+/).filter(w => w.length > 0);
-  if (words.length < 30) {
-    setError("about", "Write at least 30 words. Now: " + words.length + ".");
-    valid = false;
-  } else setError("about", "");
-
-  return valid;
+function displayPost(post) {
+  document.getElementById("postIdView").textContent = post.id;
+  document.getElementById("postTitle").textContent = post.title;
+  document.getElementById("postBody").textContent = post.body;
+  postCard.classList.remove("d-none");
 }
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
+function hidePost() {
+  postCard.classList.add("d-none");
+  currentPost = null;
+  savePostBtn.disabled = true;
+}
 
-  if (!validateForm()) return;
 
-  // Object with the user data
-  const user = {
-    username: document.getElementById("username").value.trim(),
-    birthYear: Number(document.getElementById("birthYear").value),
-    about: document.getElementById("about").value.trim()
-  };
+// ---------- Find Post ----------
 
-  // Save in localStorage as a JSON string
-  localStorage.setItem("userProfile", JSON.stringify(user));
+async function findPost() {
+  let idText = postIdInput.value.trim();
 
-  alert("Registration successful! Welcome, " + user.username + ".");
-});
-
-// ===== Show Profile =====
-document.getElementById("showProfileBtn").addEventListener("click", function () {
-  const output = document.getElementById("profileOutput");
-  const saved = localStorage.getItem("userProfile");
-  output.classList.remove("d-none");
-
-  if (saved === null) {
-    output.textContent = "No saved user data was found.";
+  if (idText === "") {
+    hidePost();
+    showPostMessage("Please enter a post ID.", "danger");
     return;
   }
 
-  const user = JSON.parse(saved);
-  const age = new Date().getFullYear() - user.birthYear;
+  let id = Number(idText);
 
-  output.innerHTML = "";
-  const p1 = document.createElement("p");
-  p1.innerHTML = "<strong>Username:</strong> ";
-  p1.append(user.username);
-  const p2 = document.createElement("p");
-  p2.innerHTML = "<strong>Age:</strong> ";
-  p2.append(age);
-  const p3 = document.createElement("p");
-  p3.className = "mb-0";
-  p3.innerHTML = "<strong>About:</strong> ";
-  p3.append(user.about);
-  output.append(p1, p2, p3);
+  if (!Number.isInteger(id) || id < 1 || id > 100) {
+    hidePost();
+    showPostMessage("The post ID must be a whole number from 1 to 100.", "danger");
+    return;
+  }
+
+  hidePost();
+  showPostMessage("Loading post...", "warning");
+
+  try {
+    let response = await fetch(POSTS_URL + id);
+
+    if (response.status === 404) {   // такого поста нет
+      throw new Error("Post with ID " + id + " does not exist.");
+    }
+
+    if (!response.ok) {
+      throw new Error("Post could not be loaded");
+    }
+
+    let post = await response.json();
+
+    if (!post.id) {   // пустой ответ — поста тоже нет
+      throw new Error("Post with ID " + id + " does not exist.");
+    }
+
+    currentPost = post;
+    displayPost(post);
+    savePostBtn.disabled = false;
+    showPostMessage("Post #" + post.id + " loaded.", "success");
+  } catch (error) {
+    // нет интернета или сервер недоступен -> fetch выбрасывает TypeError
+    if (error instanceof TypeError) {
+      showPostMessage("The request could not be completed. Check your internet connection and try again.", "danger");
+    } else {
+      showPostMessage(error.message, "danger");
+    }
+  }
+}
+
+postForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  findPost();
 });
 
-// ===== Clear Profile =====
-document.getElementById("clearProfileBtn").addEventListener("click", function () {
-  localStorage.removeItem("userProfile");
-  const output = document.getElementById("profileOutput");
-  output.classList.remove("d-none");
-  output.textContent = "No saved user data was found.";
-});
+
+// ---------- Save Post / Show Saved Post ----------
+
+function savePost() {
+  if (currentPost === null) {
+    showPostMessage("Find a post first, then save it.", "danger");
+    return;
+  }
+  localStorage.setItem(SAVED_POST_KEY, JSON.stringify(currentPost));
+  showPostMessage("Post #" + currentPost.id + " was saved. It will stay after you refresh the page.", "success");
+}
+
+function showSavedPost() {
+  let savedText = localStorage.getItem(SAVED_POST_KEY);
+
+  if (savedText === null) {
+    hidePost();
+    showPostMessage("No saved post was found.", "warning");
+    return;
+  }
+
+  let post = JSON.parse(savedText);
+  currentPost = post;
+  displayPost(post);
+  savePostBtn.disabled = false;
+  postIdInput.value = post.id;
+  showPostMessage("Showing saved post #" + post.id + " from localStorage.", "secondary");
+}

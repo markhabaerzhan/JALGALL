@@ -1,90 +1,116 @@
-// ===== Find a post by ID, handle errors, save to localStorage =====
-const messageBox = document.getElementById("message");
-const postBox = document.getElementById("postBox");
-let currentPost = null;
+const POSTS_URL = "https://jsonplaceholder.typicode.com/posts/";
+const SAVED_POST_KEY = "jalgallSavedPost";
 
-function showMessage(text, type) {
-  messageBox.innerHTML = "";
-  if (!text) return;
-  const div = document.createElement("div");
-  div.className = "alert alert-" + type;
-  div.textContent = text;
-  messageBox.append(div);
+let postForm = document.getElementById("postForm");
+let postIdInput = document.getElementById("postId");
+let postMessage = document.getElementById("postMessage");
+let postCard = document.getElementById("postCard");
+let savePostBtn = document.getElementById("savePostBtn");
+
+let currentPost = null;   // пост, который сейчас показан
+
+function showPostMessage(text, type) {
+  postMessage.textContent = text;
+  postMessage.className = "alert alert-" + type + " mt-3 mb-0";
 }
 
 function displayPost(post) {
-  postBox.innerHTML = "";
-  const id = document.createElement("p");
-  id.className = "text-muted mb-1";
-  id.textContent = "Post ID: " + post.id;
-  const title = document.createElement("h5");
-  title.textContent = post.title;
-  const body = document.createElement("p");
-  body.className = "mb-0";
-  body.textContent = post.body;
-  postBox.append(id, title, body);
-  postBox.classList.remove("d-none");
+  document.getElementById("postIdView").textContent = post.id;
+  document.getElementById("postTitle").textContent = post.title;
+  document.getElementById("postBody").textContent = post.body;
+  postCard.classList.remove("d-none");
 }
 
-async function findPost() {
-  const value = document.getElementById("postId").value.trim();
-  showMessage("", "");
-  postBox.classList.add("d-none");
+function hidePost() {
+  postCard.classList.add("d-none");
   currentPost = null;
+  savePostBtn.disabled = true;
+}
 
-  // Input checks
-  if (value === "") {
-    showMessage("Please enter a post ID.", "danger");
+
+// ---------- Find Post ----------
+
+async function findPost() {
+  let idText = postIdInput.value.trim();
+
+  if (idText === "") {
+    hidePost();
+    showPostMessage("Please enter a post ID.", "danger");
     return;
   }
-  const id = Number(value);
+
+  let id = Number(idText);
+
   if (!Number.isInteger(id) || id < 1 || id > 100) {
-    showMessage("The ID must be a whole number from 1 to 100.", "danger");
+    hidePost();
+    showPostMessage("The post ID must be a whole number from 1 to 100.", "danger");
     return;
   }
 
-  showMessage("Loading post...", "info");
+  hidePost();
+  showPostMessage("Loading post...", "warning");
 
   try {
-    const response = await fetch("https://jsonplaceholder.typicode.com/posts/" + id);
+    let response = await fetch(POSTS_URL + id);
+
+    if (response.status === 404) {   // такого поста нет
+      throw new Error("Post with ID " + id + " does not exist.");
+    }
 
     if (!response.ok) {
       throw new Error("Post could not be loaded");
     }
 
-    const post = await response.json();
+    let post = await response.json();
+
+    if (!post.id) {   // пустой ответ — поста тоже нет
+      throw new Error("Post with ID " + id + " does not exist.");
+    }
+
     currentPost = post;
-    showMessage("", "");
     displayPost(post);
+    savePostBtn.disabled = false;
+    showPostMessage("Post #" + post.id + " loaded.", "success");
   } catch (error) {
-    if (error.message === "Post could not be loaded") {
-      showMessage("Post could not be loaded. The post may not exist.", "danger");
+    // нет интернета или сервер недоступен -> fetch выбрасывает TypeError
+    if (error instanceof TypeError) {
+      showPostMessage("The request could not be completed. Check your internet connection and try again.", "danger");
     } else {
-      showMessage("The request could not be completed. Check your internet connection.", "danger");
+      showPostMessage(error.message, "danger");
     }
   }
 }
 
+postForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  findPost();
+});
+
+
+// ---------- Save Post / Show Saved Post ----------
+
 function savePost() {
   if (currentPost === null) {
-    showMessage("There is no displayed post to save. Find a post first.", "warning");
+    showPostMessage("Find a post first, then save it.", "danger");
     return;
   }
-  localStorage.setItem("savedPost", JSON.stringify(currentPost));
-  showMessage("Post " + currentPost.id + " was saved.", "success");
+  localStorage.setItem(SAVED_POST_KEY, JSON.stringify(currentPost));
+  showPostMessage("Post #" + currentPost.id + " was saved. It will stay after you refresh the page.", "success");
 }
 
 function showSavedPost() {
-  const saved = localStorage.getItem("savedPost");
-  if (saved === null) {
-    postBox.classList.add("d-none");
-    showMessage("No saved post was found.", "warning");
+  let savedText = localStorage.getItem(SAVED_POST_KEY);
+
+  if (savedText === null) {
+    hidePost();
+    showPostMessage("No saved post was found.", "warning");
     return;
   }
-  showMessage("", "");
-  displayPost(JSON.parse(saved));
-}
 
-document.getElementById("findPostBtn").addEventListener("click", findPost);
-document.getElementById("savePostBtn").addEventListener("click", savePost);
-document.getElementById("showSavedBtn").addEventListener("click", showSavedPost);
+  let post = JSON.parse(savedText);
+  currentPost = post;
+  displayPost(post);
+  savePostBtn.disabled = false;
+  postIdInput.value = post.id;
+  showPostMessage("Showing saved post #" + post.id + " from localStorage.", "secondary");
+}
