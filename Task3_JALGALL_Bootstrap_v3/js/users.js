@@ -1,4 +1,3 @@
-
 const USERS_URL = "https://jsonplaceholder.typicode.com/users";
 const REGISTERED_USERS_KEY = "jalgallUsers";
 
@@ -95,8 +94,7 @@ function createUserCard(user) {
     column.querySelector(".user-username").textContent = "@" + user.username;
     column.querySelector(".user-email").textContent = user.email;
     column.querySelector(".user-phone").textContent = user.phone;
-    column.querySelector(".user-address").textContent =
-        user.address.street + ", " + user.address.suite + ", " + user.address.city;
+    column.querySelector(".user-address").textContent = user.address.street + ", " + user.address.suite + ", " + user.address.city;
 
     return column;
 }
