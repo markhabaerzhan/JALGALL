@@ -2,7 +2,6 @@ let fonts = ["Georgia", "Courier New", "Trebuchet MS", "Comic Sans MS"];
 let backgrounds = ["#E8EEF4", "#EAF2E3", "#F6E7E7"];
 let headingColors = ["#1F4E79", "#2F5D3A", "#8B2E2E"];
 let images = ["img/detail-main.jpg", "img/detail-2.jpg", "img/detail-3.jpg"];
-
 let fontNumber = 0;
 let colorNumber = 0;
 let imageNumber = 0;

@@ -73,7 +73,6 @@ Task5_JALGALL_JavaScript/
     ├── listings-tags.js
     ├── home-update.js
     ├── about-styles.js
-    ├── kz-users.js
     ├── users.js
     └── posts.js
 ```

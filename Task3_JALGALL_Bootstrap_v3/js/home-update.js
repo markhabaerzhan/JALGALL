@@ -1,6 +1,5 @@
 let mainBlock = document.getElementById("homeContent");
 let originalContent = mainBlock.innerHTML;
-
 function updatePage() {
     mainBlock.innerHTML = `
     <header class="bg-white border-bottom py-4">
@@ -12,7 +11,7 @@ function updatePage() {
         </button>
       </div>
     </header>
-
+    
     <section class="container py-5">
       <div class="row row-cols-1 row-cols-md-3 g-4">
         <div class="col">
