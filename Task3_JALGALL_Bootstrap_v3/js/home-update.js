@@ -1,5 +1,5 @@
 let mainBlock = document.getElementById("homeContent");
-let originalContent = mainBlock.innerHTML;   // запоминаем исходный HTML, чтобы вернуть его
+let originalContent = mainBlock.innerHTML;
 let originalTitle = document.title;
 
 function updatePage() {

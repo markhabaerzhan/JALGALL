@@ -4,10 +4,6 @@ let aboutImage = document.getElementById("aboutImage");
 function showStatus(message) {
     statusText.textContent = message;
 }
-
-
-// ---------- Шрифты ----------
-
 let fonts = [
     "Georgia, serif",
     "'Courier New', monospace",
@@ -21,10 +17,6 @@ function changeFont() {
     document.body.style.fontFamily = fonts[fontIndex];
     showStatus("Font: " + fonts[fontIndex]);
 }
-
-
-// ---------- Цвета ----------
-
 let themes = [
     { name: "Navy night", background: "#293747", section: "#34465A", text: "#F4F0E8", heading: "#D8C6A5", accent: "#D8C6A5", muted: "#C9C2B5" },
     { name: "Warm sand",  background: "#D8C6A5", section: "#F8F5EF", text: "#293747", heading: "#293747", accent: "#8B5E34", muted: "#5C5347" },
@@ -69,10 +61,6 @@ function changeColors() {
     applyTheme(themes[themeIndex]);
     showStatus("Colors: " + themes[themeIndex].name);
 }
-
-
-// ---------- Картинки ----------
-
 let images = [
     { src: "img/about-team.jpg",  alt: "JALGALL team" },
     { src: "img/detail-main.jpg", alt: "Living room of an apartment" },
@@ -87,10 +75,6 @@ function changeImage() {
     aboutImage.alt = images[imageIndex].alt;
     showStatus("Image: " + images[imageIndex].src);
 }
-
-
-// ---------- Сброс ----------
-
 function resetStyles() {
     document.body.style.fontFamily = "";
     document.body.style.backgroundColor = "#F4F0E8";

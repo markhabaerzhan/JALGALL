@@ -9,7 +9,7 @@ function getOwnText(element) {
 }
 
 function printPageTags() {
-    let allTags = document.getElementsByTagName("*");   // "*" = все теги страницы
+    let allTags = document.getElementsByTagName("*");
     let usedTagNames = [];
 
     console.clear();
@@ -21,7 +21,6 @@ function printPageTags() {
         let tagName = tag.tagName.toLowerCase();
         let content = getOwnText(tag);
 
-        // у тегов без текста показываем атрибуты
         if (tagName === "img") {
             content = "src: " + tag.getAttribute("src") + ", alt: " + tag.alt;
         } else if (tagName === "a" && content === "") {
