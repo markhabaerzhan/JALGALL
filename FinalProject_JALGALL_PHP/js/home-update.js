@@ -1,11 +1,5 @@
-// TASK 3: обновить содержимое страницы Home по кнопке
-// Функция вызывается в onclick кнопки "Show special offers"
-
 let mainBlock = document.getElementById("homeContent");
-let originalContent = mainBlock.innerHTML;   // запоминаем старое содержимое
-
 function updatePage() {
-  // innerHTML полностью заменяет всё, что внутри тега <main>
   mainBlock.innerHTML = `
     <header class="bg-white border-bottom py-4">
       <div class="container">
@@ -53,9 +47,6 @@ function updatePage() {
     </section>
   `;
 }
-
-// Кнопка "Back to home page" — вернуть старое содержимое
 function restorePage() {
   mainBlock.innerHTML = originalContent;
-  loadLatest();   // квартиры из базы загружаются заново (js/home.js)
 }

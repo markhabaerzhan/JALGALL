@@ -9,6 +9,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 </head>
 <body class="text-dark" style="background-color: #F4F0E8; color: #293747;">
+
 <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #F8F5EF;">
   <div class="container">
     <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-buildings"></i> JALGALL</a>
@@ -24,10 +25,6 @@
         <li class="nav-item">
           <a class="nav-link" href="task4.html">New Task</a>
         </li>
-        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-        <li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
-        <li class="nav-item"><a class="nav-link" href="posts.html">Posts</a></li>
-        <li class="nav-item"><a class="nav-link" href="admin.html"><i class="bi bi-shield-lock"></i> Admin</a></li>
       </ul>
       <span class="navbar-text me-3 d-none d-xl-inline"><i class="bi bi-telephone"></i> +7 (727) 355-18-90</span>
       <a class="btn" href="contact.html" style="background-color: #D8C6A5; color: #293747; border: 1px solid #D8C6A5;">Enquire</a>
@@ -35,7 +32,7 @@
   </div>
 </nav>
 
-<main id="homeContent">
+<main>
   <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-indicators">
       <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -62,7 +59,6 @@
           <p>Verified rental apartments, ready to view this week.</p>
           <a href="apartments-rent.html" class="btn btn-warning">Browse listings</a>
         </div>
-      </div>
       <div class="carousel-item">
         <div class="ratio ratio-21x9">
           <img src="img/listing-2.jpg" class="object-fit-cover" alt="Studio apartment">
@@ -88,21 +84,21 @@
       <div class="row g-3 align-items-end">
         <div class="col-md-3">
           <label for="loc" class="form-label">Neighborhood</label>
-          <input type="text" class="form-control" id="loc" name="search" placeholder="e.g. Samal">
+          <input type="text" class="form-control" id="loc" placeholder="e.g. Samal">
         </div>
         <div class="col-md-3">
           <label for="beds" class="form-label">Bedrooms</label>
-          <select class="form-select" id="beds" name="rooms">
-            <option value="" selected>Any</option>
-            <option value="0">Studio</option>
-            <option value="1">1 bedroom</option>
-            <option value="2">2 bedrooms</option>
-            <option value="3">3+ bedrooms</option>
+          <select class="form-select" id="beds">
+            <option selected>Any</option>
+            <option>Studio</option>
+            <option>1 bedroom</option>
+            <option>2 bedrooms</option>
+            <option>3+ bedrooms</option>
           </select>
         </div>
         <div class="col-md-3">
           <label for="budget" class="form-label">Max budget</label>
-          <input type="number" class="form-control" id="budget" name="maxPrice" placeholder="500 000 &#8376;">
+          <input type="text" class="form-control" id="budget" placeholder="500 000 &#8376;">
         </div>
         <div class="col-md-3 d-grid">
           <button type="submit" class="btn btn-dark"><i class="bi bi-search"></i> Search</button>
@@ -111,27 +107,83 @@
     </form>
   </section>
 
-  <!-- TASK 3: the button calls updatePage() in its onclick event -->
-  <section class="container mt-4">
-    <div class="card card-body shadow-sm flex-md-row justify-content-between align-items-md-center gap-3">
-      <div>
-        <h5 class="mb-1"><i class="bi bi-stars text-warning"></i> Special offers this week</h5>
-        <p class="text-muted mb-0">Click the button to update this page with this week's discounted apartments.</p>
-      </div>
-      <button type="button" class="btn btn-dark text-nowrap" onclick="updatePage()">
-        <i class="bi bi-arrow-repeat"></i> Show special offers
-      </button>
-    </div>
-  </section>
-
 
   <section class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h2 class="mb-0">Recently listed apartments</h2>
       <a href="apartments-rent.html" class="btn btn-outline-dark">View all</a>
     </div>
-    <!-- 3 newest apartments from the MySQL database (js/home.js) -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="latestList"></div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="position-relative">
+            <div class="ratio ratio-4x3">
+              <img src="img/listing-1.jpg" class="card-img-top object-fit-cover" alt="The Harrow Loft">
+            </div>
+            <span class="badge bg-success position-absolute top-0 start-0 m-2">Available now</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title mb-1">The Harrow Loft</h5>
+            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Samal</p>
+            <p class="card-text small mb-0">
+              <i class="bi bi-door-open"></i> 2 bed &nbsp;
+              <i class="bi bi-droplet"></i> 1 bath &nbsp;
+              <i class="bi bi-arrows-fullscreen"></i> 82 m&sup2;
+            </p>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+            <span class="fw-bold fs-5">850 000 &#8376;<small class="text-muted fw-normal">/mo</small></span>
+            <a href="apartment-detail.html" class="btn btn-sm btn-dark">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="position-relative">
+            <div class="ratio ratio-4x3">
+              <img src="img/listing-2.jpg" class="card-img-top object-fit-cover" alt="Birchwood Studio">
+            </div>
+            <span class="badge bg-secondary position-absolute top-0 start-0 m-2">Studio</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title mb-1">Birchwood Studio</h5>
+            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Koktem</p>
+            <p class="card-text small mb-0">
+              <i class="bi bi-door-open"></i> Studio &nbsp;
+              <i class="bi bi-droplet"></i> 1 bath &nbsp;
+              <i class="bi bi-arrows-fullscreen"></i> 48 m&sup2;
+            </p>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+            <span class="fw-bold fs-5">520 000 &#8376;<small class="text-muted fw-normal">/mo</small></span>
+            <a href="apartment-detail.html" class="btn btn-sm btn-dark">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="position-relative">
+            <div class="ratio ratio-4x3">
+              <img src="img/listing-3.jpg" class="card-img-top object-fit-cover" alt="Prescott Tower 12B">
+            </div>
+            <span class="badge bg-success position-absolute top-0 start-0 m-2">Available now</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title mb-1">Prescott Tower 12B</h5>
+            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Dostyk</p>
+            <p class="card-text small mb-0">
+              <i class="bi bi-door-open"></i> 3 bed &nbsp;
+              <i class="bi bi-droplet"></i> 2 bath &nbsp;
+              <i class="bi bi-arrows-fullscreen"></i> 115 m&sup2;
+            </p>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+            <span class="fw-bold fs-5">980 000 &#8376;<small class="text-muted fw-normal">/mo</small></span>
+            <a href="apartment-detail.html" class="btn btn-sm btn-dark">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="bg-white py-5">
@@ -164,6 +216,7 @@
       <a href="contact.html" class="btn btn-warning btn-lg">Submit a lease inquiry</a>
     </div>
   </section>
+  </div>
 </main>
 
 <footer class="bg-dark text-light mt-5 pt-5 pb-3">
@@ -180,10 +233,6 @@
           <li><a class="link-secondary text-decoration-none" href="apartments-rent.html">Listings</a></li>
           <li><a class="link-secondary text-decoration-none" href="about.html">About</a></li>
           <li><a class="link-secondary text-decoration-none" href="contact.html">Contact</a></li>
-          <li><a class="link-secondary text-decoration-none" href="register.html">Register</a></li>
-          <li><a class="link-secondary text-decoration-none" href="users.html">Users</a></li>
-          <li><a class="link-secondary text-decoration-none" href="posts.html">Posts</a></li>
-          <li><a class="link-secondary text-decoration-none" href="admin.html">Admin panel</a></li>
         </ul>
       </div>
       <div class="col-6 col-md-4">
@@ -201,8 +250,5 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/common.js"></script>
-<script src="js/home.js"></script>
-<script src="js/home-update.js"></script>
 </body>
 </html>
