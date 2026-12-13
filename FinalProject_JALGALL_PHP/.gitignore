@@ -1,0 +1,6 @@
+# IntelliJ IDEA / PhpStorm / VS Code
+.idea/
+.vscode/
+
+# photos uploaded on the Register page
+uploads/

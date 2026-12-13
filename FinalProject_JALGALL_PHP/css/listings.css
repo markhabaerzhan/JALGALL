@@ -1,0 +1,55 @@
+/* =====================================================================
+   Listings page (apartments-rent.html) - our own responsive CSS.
+   CSS Grid    -> page layout (filters | apartments) and the apartment cards
+   Flexbox     -> filter groups, card footer (price on the left, button on the right)
+   Media query -> tablet and phone
+   The page looks the same as in Practice 5, but the layout is written by hand.
+   ===================================================================== */
+
+/* CSS GRID: left column = filters (1 part), right column = apartments (3 parts) */
+.listings-layout {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* CSS GRID: 2 apartment cards in a row */
+.apartment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* FLEXBOX: a filter group = title and checkboxes one under another */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+/* FLEXBOX: card footer - price on the left, "View" on the right */
+.apartment-grid .card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* the message "No apartments match the filters" goes over both columns */
+.apartment-grid .empty-message {
+  grid-column: 1 / -1;
+}
+
+/* MEDIA QUERY: tablet (less than 992px) - filters above the apartments */
+@media (max-width: 991.98px) {
+  .listings-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MEDIA QUERY: phone (less than 768px) - 1 card in a row */
+@media (max-width: 767.98px) {
+  .apartment-grid {
+    grid-template-columns: 1fr;
+  }
+}
