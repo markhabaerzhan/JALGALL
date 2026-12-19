@@ -1,9 +1,7 @@
-// Contact page: "Lease inquiry form" -> table "messages" in MySQL (POST api/messages.php)
 
 let inquiryForm = document.getElementById("inquiryForm");
 let sentMessage = document.getElementById("sentMessage");
 
-// "Apartment of interest": the list comes from the database
 async function loadApartmentOptions() {
   let select = document.getElementById("apt");
   let apartments = await api("GET", "api/apartments.php");
@@ -12,9 +10,8 @@ async function loadApartmentOptions() {
     select.innerHTML += `<option value="${a.id}">${escapeHtml(a.title)} - ${escapeHtml(a.neighborhood)}</option>`;
   }
   select.innerHTML += '<option value="">Not sure yet</option>';
-  select.options[0].remove();   // "Not sure yet" moves to the end, like on the Practice 5 page
+  select.options[0].remove();
 
-  // contact.html?apartment=3 (button "Send lease inquiry" on the apartment page)
   let fromUrl = new URLSearchParams(window.location.search).get("apartment");
   select.value = fromUrl ? fromUrl : select.options[0].value;
 }
@@ -38,7 +35,6 @@ inquiryForm.addEventListener("submit", async function (event) {
     agree: document.getElementById("agree").checked
   };
 
-  // the browser shows its own hints for the required fields (first name, last name, email, checkbox)
   if (!inquiryForm.checkValidity()) {
     inquiryForm.classList.add("was-validated");
     showSent("Please fill in the required fields.", "warning");

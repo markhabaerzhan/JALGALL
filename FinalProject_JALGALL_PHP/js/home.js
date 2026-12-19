@@ -1,6 +1,3 @@
-// Home page: 3 newest apartments from the MySQL database (AJAX, no page reload)
-// GET api/apartments.php?sort=newest&limit=3
-
 async function loadLatest() {
   let list = document.getElementById("latestList");
   try {

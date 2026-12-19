@@ -1,27 +1,18 @@
-// TASK 1: проверка данных регистрации
-// TASK 5: сохранение профиля в localStorage
-// Final project: пользователь сохраняется в базе MySQL (POST api/users.php), фото — файлом на сервере
-
 let form = document.getElementById("registerForm");
 let photoPreview = document.getElementById("photoPreview");
-let photoData = "";   // выбранное фото в виде текста (data URL)
-
-
-// Показать ошибку под полем
+let photoData = "";
 function showError(fieldId, message) {
   document.getElementById(fieldId).classList.add("is-invalid");
   document.getElementById(fieldId + "Error").textContent = message;
 }
 
-// Убрать ошибку
 function clearError(fieldId) {
   document.getElementById(fieldId).classList.remove("is-invalid");
   document.getElementById(fieldId + "Error").textContent = "";
 }
 
-// Посчитать слова в тексте
 function countWords(text) {
-  let words = text.trim().split(/\s+/);   // делим текст по пробелам
+  let words = text.trim().split(/\s+/);
   if (words[0] === "") {
     return 0;
   }
@@ -29,13 +20,11 @@ function countWords(text) {
 }
 
 
-// Счётчик слов меняется при вводе текста
 document.getElementById("about").addEventListener("input", function () {
   let words = countWords(document.getElementById("about").value);
   document.getElementById("wordCounter").textContent = words + " / 30 words";
 });
 
-// Когда выбрали фото — читаем его и показываем
 document.getElementById("photo").addEventListener("change", function () {
   let file = document.getElementById("photo").files[0];
   photoData = "";
@@ -53,7 +42,6 @@ document.getElementById("photo").addEventListener("change", function () {
 });
 
 
-// Отправка формы
 form.addEventListener("submit", async function (event) {
   event.preventDefault();   // не перезагружать страницу
 
@@ -67,7 +55,6 @@ form.addEventListener("submit", async function (event) {
 
   let isValid = true;
 
-  // 1. Имя — минимум 2 символа
   if (username.length < 2) {
     showError("username", "Username must be at least 2 characters long.");
     isValid = false;
@@ -75,7 +62,6 @@ form.addEventListener("submit", async function (event) {
     clearError("username");
   }
 
-  // 2. Email — в формате name@mail.kz
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     showError("email", "Please enter a valid email, for example name@mail.kz.");
     isValid = false;
@@ -83,7 +69,6 @@ form.addEventListener("submit", async function (event) {
     clearError("email");
   }
 
-  // 3. Пароль (минимум 6 символов) и его повтор должны совпадать
   if (password.length < 6) {
     showError("password", "Password must be at least 6 characters long.");
     isValid = false;
@@ -98,7 +83,6 @@ form.addEventListener("submit", async function (event) {
     clearError("confirmPassword");
   }
 
-  // 4. Возраст — старше 18 лет
   let age = new Date().getFullYear() - birthYear;
 
   if (birthYear === 0) {
@@ -114,7 +98,6 @@ form.addEventListener("submit", async function (event) {
     clearError("birthYear");
   }
 
-  // 5. Фото — должно быть выбрано, быть картинкой и весить не больше 1 МБ
   if (!photoFile) {
     showError("photo", "Please upload your photo.");
     isValid = false;
@@ -128,7 +111,6 @@ form.addEventListener("submit", async function (event) {
     clearError("photo");
   }
 
-  // 6. О себе — минимум 30 слов
   let words = countWords(about);
 
   if (words < 30) {
@@ -138,12 +120,10 @@ form.addEventListener("submit", async function (event) {
     clearError("about");
   }
 
-  // Если есть ошибки — останавливаемся
   if (!isValid) {
     return;
   }
 
-  // Отправляем данные на PHP-сервер (AJAX). Сервер проверяет всё ещё раз и сохраняет в MySQL.
   let result;
   try {
     result = await api("POST", "api/users.php", {
@@ -155,7 +135,7 @@ form.addEventListener("submit", async function (event) {
       photo: photoData
     });
   } catch (error) {
-    // ответ сервера, например: "This email is already registered." (код 409)
+
     if (error.message.includes("username")) {
       showError("username", error.message);
     } else if (error.message.includes("email")) {
@@ -166,7 +146,6 @@ form.addEventListener("submit", async function (event) {
     return;
   }
 
-  // TASK 5: профиль сохраняется и в браузере (localStorage). Фото — путь к файлу на сервере.
   localStorage.setItem("jalgallProfile", JSON.stringify(result.user));
 
   alert("Registration completed successfully! Welcome, " + username + "!");
@@ -180,7 +159,6 @@ form.addEventListener("submit", async function (event) {
 });
 
 
-// TASK 5: показать сохранённый профиль
 function showProfile() {
   let message = document.getElementById("profileMessage");
   let card = document.getElementById("profileCard");
@@ -206,7 +184,6 @@ function showProfile() {
   message.textContent = "Profile loaded from localStorage.";
 }
 
-// TASK 5: удалить сохранённый профиль (только из браузера, в базе пользователь остаётся)
 function clearProfile() {
   localStorage.removeItem("jalgallProfile");
 

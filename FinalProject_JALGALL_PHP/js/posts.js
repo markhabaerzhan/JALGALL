@@ -1,15 +1,9 @@
-// TASK 7: найти пост по ID, показать ошибки, сохранить пост в localStorage
-
-let currentPost = null;   // пост, который сейчас на экране
-
-// Показать сообщение (type: success, danger, warning, secondary)
+let currentPost = null;
 function showMessage(text, type) {
   let message = document.getElementById("postMessage");
   message.className = "alert alert-" + type + " mt-3 mb-0";
   message.textContent = text;
 }
-
-// Показать пост на странице
 function showPost(post) {
   document.getElementById("postIdView").textContent = post.id;
   document.getElementById("postTitle").textContent = post.title;
@@ -25,14 +19,10 @@ async function findPost() {
 
   document.getElementById("postCard").classList.add("d-none");
   currentPost = null;
-
-  // Ошибка: поле пустое
   if (idText === "") {
     showMessage("Please enter a post ID.", "danger");
     return;
   }
-
-  // Ошибка: ID меньше 1 или больше 100
   if (id < 1 || id > 100) {
     showMessage("The post ID must be from 1 to 100.", "danger");
     return;
@@ -42,8 +32,6 @@ async function findPost() {
 
   try {
     let response = await fetch("https://jsonplaceholder.typicode.com/posts/" + id);
-
-    // Ошибка: сервер ответил неудачно (например, поста нет — 404)
     if (!response.ok) {
       throw new Error("Post could not be loaded");
     }
@@ -53,7 +41,7 @@ async function findPost() {
     showPost(post);
     showMessage("Post #" + post.id + " loaded.", "success");
   } catch (error) {
-    // Ошибка: нет интернета (fetch выдаёт TypeError) или наша ошибка из throw
+    //TypeError
     if (error instanceof TypeError) {
       showMessage("The request could not be completed. Check your internet connection.", "danger");
     } else {
@@ -62,7 +50,7 @@ async function findPost() {
   }
 }
 
-// Кнопка Find Post (и Enter в поле) отправляет форму
+// Кнопка Find Post
 document.getElementById("postForm").addEventListener("submit", function (event) {
   event.preventDefault();
   findPost();
@@ -79,7 +67,7 @@ function savePost() {
   showMessage("Post #" + currentPost.id + " was saved.", "success");
 }
 
-// Show Saved Post (работает и после перезагрузки страницы)
+// Show Saved Post
 function showSavedPost() {
   let savedText = localStorage.getItem("jalgallSavedPost");
 

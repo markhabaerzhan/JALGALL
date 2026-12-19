@@ -73,11 +73,10 @@ let TABLES = {
   }
 };
 
-let currentTable = "apartments";   // the open tab
-let editId = null;                 // null = we create a new record, a number = we edit this record
-let rows = [];                     // rows of the open table
+let currentTable = "apartments";
+let editId = null;
+let rows = [];
 
-// ---------- helpers ----------
 
 function showMessage(text, type) {
   let box = document.getElementById("adminMessage");
@@ -85,7 +84,6 @@ function showMessage(text, type) {
   box.textContent = text;
 }
 
-// ---------- LOGIN / LOGOUT ----------
 
 function showLogin() {
   document.getElementById("loginSection").classList.remove("d-none");
@@ -123,8 +121,6 @@ async function logout() {
   showLogin();
 }
 
-// ---------- DASHBOARD ----------
-
 async function loadStats() {
   let stats = await api("GET", "api/admin.php?stats=1");
   let html = "";
@@ -143,7 +139,6 @@ async function loadStats() {
   document.getElementById("statsCards").innerHTML = html;
 }
 
-// ---------- tabs ----------
 
 function drawTabs() {
   let tabs = document.getElementById("tableTabs");
@@ -172,20 +167,18 @@ async function openTable(name) {
   }
 }
 
-// ---------- READ: the table ----------
+
 
 async function loadRows() {
   rows = await api("GET", "api/admin.php?table=" + currentTable);
   drawRows();
 }
 
-// Draws the rows. The search box shows only the rows that contain the typed text.
 function drawRows() {
   let table = TABLES[currentTable];
   let search = document.getElementById("tableSearch").value.trim().toLowerCase();
   document.getElementById("tableTitle").textContent = table.title;
 
-  // header: id + every field that is shown in the table
   let head = "<tr><th>id</th>";
   for (let i = 0; i < table.fields.length; i++) {
     if (!table.fields[i].notInTable) {

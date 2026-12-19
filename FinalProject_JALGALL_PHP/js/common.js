@@ -1,11 +1,8 @@
-// Functions used on several pages (Home, Listings, Apartment detail, Contact, Users)
 
-// 850000 -> "850 000"
 function formatPrice(price) {
   return Number(price).toLocaleString("ru-RU");
 }
 
-// 0 -> "Studio", 2 -> "2 bed"
 function roomsText(rooms) {
   if (rooms === 0) {
     return "Studio";
@@ -13,29 +10,25 @@ function roomsText(rooms) {
   return rooms + " bed";
 }
 
-// Text from the database is shown as text, not as HTML (protection from XSS)
 function escapeHtml(text) {
   let div = document.createElement("div");
   div.textContent = text === null || text === undefined ? "" : String(text);
   return div.innerHTML;
 }
 
-// Sends a request to our PHP server and returns the JSON answer.
-// If the server answers with an error (400, 404, 409...), we throw an Error with its text.
 async function api(method, url, data) {
   let options = { method: method, headers: { "Content-Type": "application/json" } };
   if (data !== undefined) {
-    options.body = JSON.stringify(data);   // object -> JSON text
+    options.body = JSON.stringify(data);
   }
   let response = await fetch(url, options);
-  let result = await response.json();      // JSON text -> object
+  let result = await response.json();
   if (!response.ok) {
     throw new Error(result.error);
   }
   return result;
 }
 
-// HTML of one apartment card - the same card as on the Practice 5 pages, but the data comes from MySQL
 function apartmentCard(apartment) {
   let badge = apartment.available === 1
     ? '<span class="badge bg-success position-absolute top-0 start-0 m-2">Available now</span>'

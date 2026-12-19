@@ -1,4 +1,3 @@
-// TASK 2: вывести все теги страницы и их содержимое в консоль (F12 -> Console)
 
 function printPageTags() {
   let allTags = document.getElementsByTagName("*");   // "*" — все теги страницы
@@ -13,4 +12,4 @@ function printPageTags() {
   }
 }
 
-printPageTags();   // выводим сразу при открытии страницы
+printPageTags();

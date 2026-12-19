@@ -1,16 +1,9 @@
-// Страница Users
-// 1) пользователи, которые зарегистрировались на сайте (из базы MySQL: GET api/users.php)
-// 2) TASK 6: пользователи из REST API (fetch + async/await)
-
-
-// ---------- 1. Зарегистрированные пользователи (MySQL) ----------
-
 async function showRegisteredUsers() {
   let list = document.getElementById("registeredList");
   let users;
 
   try {
-    users = await api("GET", "api/users.php");   // без email и пароля — только публичные данные
+    users = await api("GET", "api/users.php");
   } catch (error) {
     list.innerHTML = '<div class="alert alert-danger">' + escapeHtml(error.message) + '</div>';
     return;
@@ -29,13 +22,11 @@ async function showRegisteredUsers() {
     let user = users[i];
     let age = new Date().getFullYear() - user.birth_year;
 
-    // у демо-пользователей нет фото — показываем значок
     let photo = user.photo
       ? `<img src="${escapeHtml(user.photo)}" alt="User photo" class="rounded-circle object-fit-cover mb-3"
               style="width: 110px; height: 110px; border: 3px solid #D8C6A5;">`
       : `<i class="bi bi-person-circle d-block mb-3" style="font-size: 92px; color: #D8C6A5;"></i>`;
 
-    // escapeHtml — текст из базы показываем как текст (защита от XSS)
     list.innerHTML += `
       <div class="col">
         <div class="card h-100 shadow-sm text-center">
@@ -51,12 +42,8 @@ async function showRegisteredUsers() {
   }
 }
 
-showRegisteredUsers();   // показываем сразу при открытии страницы
+showRegisteredUsers();
 
-
-// ---------- 2. TASK 6: пользователи из REST API ----------
-
-// Казахские имена, телефоны и адреса Алматы для 10 пользователей из API
 let kazakhUsers = [
   { name: "Aigerim Seitkali",     username: "aigerim_s", email: "aigerim.seitkali@mail.kz",    phone: "+7 (701) 245-18-36", address: "Abay Ave, 52, Almaly district" },
   { name: "Nurlan Abenov",        username: "nurlan.ab", email: "nurlan.abenov@gmail.com",     phone: "+7 (707) 318-42-75", address: "Dostyk Ave, 85, Medeu district" },
@@ -76,14 +63,14 @@ async function loadUsers() {
 
   list.innerHTML = "";
   status.className = "alert alert-warning";
-  status.textContent = "Loading users...";   // показываем, пока ждём ответ
+  status.textContent = "Loading users...";
 
   try {
-    let response = await fetch("https://jsonplaceholder.typicode.com/users");   // GET-запрос
-    let users = await response.json();   // ответ -> массив пользователей
+    let response = await fetch("https://jsonplaceholder.typicode.com/users");
+    let users = await response.json();
 
     for (let i = 0; i < users.length; i++) {
-      let user = kazakhUsers[i];   // казахская версия i-го пользователя из API
+      let user = kazakhUsers[i];
 
       list.innerHTML += `
         <div class="col">
