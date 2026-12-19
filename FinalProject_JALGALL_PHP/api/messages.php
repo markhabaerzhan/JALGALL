@@ -1,5 +1,4 @@
 <?php
-// POST api/messages.php -> "Lease inquiry form" on contact.html (saved in the "messages" table)
 require __DIR__ . '/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

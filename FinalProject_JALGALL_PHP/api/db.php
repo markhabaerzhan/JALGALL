@@ -1,18 +1,13 @@
 <?php
-// Common file for all API files: connection to the MySQL database + helper functions.
-// Every api/*.php file starts with: require __DIR__ . '/db.php';
 
-// All answers of our API are JSON
 header('Content-Type: application/json; charset=utf-8');
 
-// ---------- settings of the MySQL server from XAMPP ----------
-// XAMPP default: user "root" without a password. Change here if yours is different.
+
 $dbHost = '127.0.0.1';
 $dbUser = 'root';
 $dbPassword = '';
 $dbName = getenv('JALGALL_DB') ?: 'jalgall';   // tests use their own database "jalgall_test"
 
-// Sends data as JSON with an HTTP status (200 = OK, 400 = bad data, 404 = not found) and stops the script
 function send($data, $status = 200)
 {
     http_response_code($status);
@@ -20,28 +15,23 @@ function send($data, $status = 200)
     exit;
 }
 
-// Sends an error: {"error": "..."}
 function sendError($message, $status = 400)
 {
     send(['error' => $message], $status);
 }
 
-// Reads the JSON that JavaScript sent with fetch(..., { body: JSON.stringify(...) })
 function readJson()
 {
     $data = json_decode(file_get_contents('php://input'), true);
     return is_array($data) ? $data : [];
 }
 
-// Email check: text@text.text (the same rule as in JavaScript)
 function isEmail($email)
 {
     return is_string($email) && preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', trim($email)) === 1;
 }
 
-// If MySQL is not started or a database rule is broken (FOREIGN KEY, UNIQUE, NOT NULL),
-// the browser gets a clear error message instead of a PHP crash.
-// The numbers are MySQL error codes.
+
 set_exception_handler(function ($e) {
     $code = $e instanceof PDOException ? (int) ($e->errorInfo[1] ?? $e->getCode()) : 0;
 
@@ -65,15 +55,13 @@ set_exception_handler(function ($e) {
     sendError('Server error: ' . $e->getMessage(), 500);
 });
 
-// PDO = PHP Data Objects, the standard way to work with a database in PHP
 $pdo = new PDO("mysql:host=$dbHost;charset=utf8mb4", $dbUser, $dbPassword, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,        // SQL error -> exception
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,   // rows as ['title' => '...']
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 ]);
 $pdo->exec("SET SESSION sql_mode = 'STRICT_ALL_TABLES'"); // wrong values -> error, not silently 0
 
-// First start: create the database, the 5 tables and the sample data.
-// (You can also do it by hand in phpMyAdmin: Import -> schema.sql, then sample-data.sql)
+
 $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci");
 $pdo->exec("USE `$dbName`");
 

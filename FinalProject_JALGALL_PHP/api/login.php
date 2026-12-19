@@ -1,8 +1,5 @@
 <?php
-// Login of the administrator (PHP sessions)
-//   GET    api/login.php -> who is logged in: {"admin": "admin"} or {"admin": null}
-//   POST   api/login.php -> log in with {"username": "...", "password": "..."}
-//   DELETE api/login.php -> log out
+
 require __DIR__ . '/db.php';
 session_start();   // the browser gets a cookie PHPSESSID, the data stays on the server in $_SESSION
 
@@ -18,7 +15,6 @@ if ($method === 'POST') {
     $stmt->execute([trim($data['username'] ?? '')]);
     $admin = $stmt->fetch();
 
-    // password_verify() compares the typed password with the hash from the database
     if (!$admin || !password_verify($data['password'] ?? '', $admin['password_hash'])) {
         sendError('Wrong username or password.', 401);
     }
